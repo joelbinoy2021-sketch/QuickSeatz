@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Booking - Quick Seatz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-bg flex-center">
+
+    <div class="glass-card" style="max-width: 500px; text-align: left;">
+        
+        <h2 style="color: #00d2ff; text-align: center; margin-bottom: 5px;">Review Your Journey</h2>
+        <p style="color: #cbd5e1; text-align: center; margin-bottom: 25px; font-size: 0.9rem;">Complete your details to secure your ticket</p>
+        
+        <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1);">
+            <h4 style="color: #cbd5e1; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">Selected Route</h4>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="display-route" style="font-weight: bold; font-size: 1.1rem;">Loading Journey...</span>
+                <span id="display-badge" style="background: #00d2ff; color: #000; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: bold;">TICKET</span>
+            </div>
+        </div>
+
+        <form onsubmit="saveDataAndRedirect(event)">
+            
+            <label style="font-size: 0.85rem; color: #cbd5e1;">Passenger Full Name</label>
+            <input type="text" id="passenger-name" placeholder="Enter traveler's name" required>
+            
+            <label style="font-size: 0.85rem; color: #cbd5e1;">Age</label>
+            <input type="number" placeholder="Age" min="1" max="120" required>
+
+            <div style="display: flex; gap: 15px;">
+                <div style="flex: 1;">
+                    <label style="font-size: 0.85rem; color: #cbd5e1;">Seat Preference</label>
+                    <select id="seat-pref">
+                        <option>Window Seat</option>
+                        <option>Aisle Seat</option>
+                        <option>No Preference</option>
+                    </select>
+                </div>
+                <div style="flex: 1;">
+                    <label style="font-size: 0.85rem; color: #cbd5e1;">Class</label>
+                    <select id="class-tier">
+                        <option>Economy Class</option>
+                        <option>Business Class</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 15px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 5px;">
+                    <span>Base Fare:</span>
+                    <span id="base-price">₹0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 8px;">
+                    <span>Taxes & Fees:</span>
+                    <span>₹150</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.15rem; color: #00d2ff; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px;">
+                    <span>Total Amount:</span>
+                    <span id="total-price">₹0</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top: 20px;">Confirm & Pay Now</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="#" onclick="window.history.back(); return false;" style="color: #cbd5e1; text-decoration: none; font-size: 0.85rem;">← Go Back to Listings</a>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const isTrainTrace = document.referrer.includes('transport=Train');
+            
+            const routeEl = document.getElementById('display-route');
+            const badgeEl = document.getElementById('display-badge');
+            const baseEl = document.getElementById('base-price');
+            const totalEl = document.getElementById('total-price');
+
+            let basePrice = isTrainTrace ? 1850 : 4500;
+            
+            if(isTrainTrace) {
+                routeEl.innerText = "Delhi → Mumbai (Rajdhani)";
+                badgeEl.innerText = "TRAIN";
+                badgeEl.style.background = "#ffb703";
+            } else {
+                routeEl.innerText = "Delhi → Mumbai (IndiGo)";
+                badgeEl.innerText = "FLIGHT";
+                badgeEl.style.background = "#00d2ff";
+            }
+
+            baseEl.innerText = `₹${basePrice.toLocaleString('en-IN')}`;
+            totalEl.innerText = `₹${(basePrice + 150).toLocaleString('en-IN')}`;
+
+            // Adjust values dynamically if class tier dropdown switches
+            document.getElementById('class-tier').addEventListener('change', function() {
+                let currentBase = this.selectedIndex === 1 ? (basePrice * 1.8) : basePrice;
+                baseEl.innerText = `₹${Math.round(currentBase).toLocaleString('en-IN')}`;
+                totalEl.innerText = `₹${Math.round(currentBase + 150).toLocaleString('en-IN')}`;
+            });
+        });
+    </script>
+
+    <script>
+        function saveDataAndRedirect(event) {
+            event.preventDefault(); 
+            
+            const inputName = document.getElementById('passenger-name').value;
+            const inputSeat = document.getElementById('seat-pref').value;
+            const inputClass = document.getElementById('class-tier').value;
+            
+            localStorage.setItem('passengerName', inputName);
+            localStorage.setItem('passengerSeat', inputSeat);
+            localStorage.setItem('passengerClass', inputClass);
+            
+            window.location.href = 'success.html';
+        }
+    </script>
+</body>
+</html>

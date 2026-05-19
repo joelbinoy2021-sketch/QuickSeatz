@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Successful - Quick Seatz</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        /* SUCCESS INDICATOR SCALE ANIMATION */
+        @keyframes scaleUp {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* CONTENT FADE IN ANIMATION */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .success-checkmark {
+            width: 85px;
+            height: 85px;
+            background: #4bb543;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(75, 181, 67, 0.4);
+            animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0; /* Starts hidden, animation reveals it */
+            animation-delay: 0.2s;
+        }
+
+        /* PRINTABLE PDF DESIGN BLUETRINT STYLES */
+        .ticket-pdf-wrapper {
+            background: #ffffff;
+            color: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+    </style>
+</head>
+<body class="login-bg flex-center">
+
+    <div class="glass-card" style="max-width: 460px; text-align: center;">
+        
+        <div class="success-checkmark">✓</div>
+        
+        <div class="animate-fade-in">
+            <h2 style="color: #00d2ff; margin-bottom: 8px; font-size: 1.8rem;">Payment Successful!</h2>
+            <p style="color: #cbd5e1; margin-bottom: 25px; font-size: 0.95rem;">Your reservation has been confirmed.</p>
+            
+            <div style="background: rgba(255,255,255,0.05); padding: 18px; border-radius: 12px; text-align: left; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; line-height: 1.6;">
+                <p style="color: #cbd5e1;"><strong style="color:white;">Passenger:</strong> <span id="summary-name">Rahul Sharma</span></p>
+                <p style="color: #cbd5e1;"><strong style="color:white;">Route:</strong> Delhi (DEL) → Mumbai (BOM)</p>
+                <p style="color: #cbd5e1;"><strong style="color:white;">Seat Class:</strong> Economy Class</p>
+                <p style="color: #cbd5e1;"><strong style="color:white;">Status:</strong> Confirmed</p>
+            </div>
+
+            <button onclick="downloadTicketPDF()" class="btn-primary" style="background:#4bb543;">📥 Download E-Ticket</button>
+            
+            <button onclick="window.location.href='home.html'" class="btn-primary" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:white; margin-top: 12px;">
+                Return to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <div id="ticket-download-blueprint" style="position: absolute; left: -9999px; width: 550px;">
+        <div class="ticket-pdf-wrapper">
+            <div style="border-bottom: 3px solid #00d2ff; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 style="margin: 0; color: #0f172a; font-size: 1.6rem; letter-spacing: -0.5px;">Quick<span style="color: #00d2ff;">Seatz</span> Pass</h2>
+                    <p style="margin: 2px 0 0 0; color: #64748b; font-size: 0.75rem; text-transform: uppercase; font-weight: bold;">Official E-Ticket Confirmation</p>
+                </div>
+                <div>
+                    <span style="background: #e2f8e1; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; color: #1e6b19; border: 1px solid #bce6bc;">CONFIRMED</span>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 20px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <p style="margin: 0 0 4px 0; color: #64748b; font-size: 0.75rem; font-weight: bold; text-transform: uppercase;">Route Information</p>
+                <h3 style="margin: 0; color: #1e293b; font-size: 1.3rem;">Delhi (DEL) &rarr; Mumbai (BOM)</h3>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 2;">
+                <tr>
+                    <td style="color: #64748b; width: 40%;">Passenger Name:</td>
+                    <td style="font-weight: bold; color: #0f172a;" id="pdf-passenger-name">Rahul Sharma</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b;">Travel Class Tier:</td>
+                    <td style="font-weight: bold; color: #0f172a;">Economy Class</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b;">Seat Assignment:</td>
+                    <td style="font-weight: bold; color: #0f172a;">Window Seat Allocated</td>
+                </tr>
+                <tr style="border-top: 1px solid #e2e8f0;">
+                    <td style="color: #64748b; padding-top: 10px;">PNR / Transaction ID:</td>
+                    <td style="font-weight: bold; color: #4bb543; padding-top: 10px;">QS-99831-IND</td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 30px; border-top: 1px dashed #cbd5e1; padding-top: 15px; text-align: center;">
+                <p style="margin: 0; color: #94a3b8; font-size: 0.75rem; line-height: 1.4;">
+                    Thank you for booking with QuickSeatz. Please present a printout or digital version of this document copy together with your identity validation matching credential check card profile at airport/station gates.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if name data was saved in local storage from the booking step
+            const savedName = localStorage.getItem('passengerName');
+            if(savedName) {
+                document.getElementById('summary-name').innerText = savedName;
+                document.getElementById('pdf-passenger-name').innerText = savedName;
+            }
+        });
+
+        function downloadTicketPDF() {
+            const blueprintElement = document.getElementById('ticket-download-blueprint');
+            
+            const configurationOptions = {
+                margin:       12,
+                filename:     'QuickSeatz-BoardingPass.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2.5, logging: false },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Process extraction conversion down into local downloadable PDF document asset item
+            html2pdf().set(configurationOptions).from(blueprintElement).save();
+        }
+    </script>
+</body>
+</html>

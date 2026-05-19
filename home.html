@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Seatz - Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- The id="bg-container" allows JavaScript to swap the background class -->
+<body id="bg-container" class="home-bg flex-center">
+
+    <div class="glass-card">
+        <!-- Profile/Logo Image -->
+        <!-- Replace 'your-photo.jpg' with your actual filename (e.g., 'profile.jpg') -->
+        <img src="yourphoto.jpeg" alt="Profile" style="width: 120px; height: 80px; border-radius: 100%; object-fit: cover; border: 2px solid rgba(255,255,255,0.5); margin-bottom: 15px;">
+        
+        <h1 style="font-size: 2.2rem; margin-bottom: 5px;">Quick<span style="color: #00d2ff;">Seatz</span></h1>
+        <p id="tagline" style="color: #cbd5e1; margin-bottom: 25px;">Where are you flying to today?</p>
+        
+<form action="tickets.html" method="GET">
+    <input type="text" placeholder="From Station/City" required>
+    <input type="text" placeholder="To Destination" required>
+    <input type="date" required>
+    
+    <select id="transport-select" name="transport">
+        <option value="Flight">Flight</option>
+        <option value="Train">Train</option>
+    </select>
+    
+    <button type="submit" class="btn-primary">Search Tickets</button>
+</form>
+    </div>
+
+    <!-- This script handles the background switching logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const transportSelect = document.getElementById('transport-select');
+            const bgContainer = document.getElementById('bg-container');
+            const tagline = document.getElementById('tagline');
+
+            if (transportSelect) {
+                transportSelect.addEventListener('change', function() {
+                    if (this.value === "Train") {
+                        // Switch to Train View
+                        bgContainer.classList.remove('home-bg');
+                        bgContainer.classList.add('train-bg');
+                        tagline.innerText = "Where is the track taking you today?";
+                    } else {
+                        // Switch back to Flight View
+                        bgContainer.classList.remove('train-bg');
+                        bgContainer.classList.add('home-bg');
+                        tagline.innerText = "Where are you flying to today?";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

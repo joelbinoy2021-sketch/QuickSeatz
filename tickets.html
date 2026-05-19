@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Tickets - Quick Seatz</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Helper class to hide the tickets that don't match the search */
+        .hidden-ticket {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="login-bg flex-center">
+
+    <div style="width: 100%; max-width: 650px; padding: 20px; margin-top: 40px; margin-bottom: 40px;">
+        
+        <h2 id="ticket-heading" style="color: white; text-align: center; margin-bottom: 25px; font-size: 1.8rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">
+            Available Matches
+        </h2>
+
+        <div class="ticket-card transit-item" data-type="Flight">
+            <div style="text-align: left;">
+                <span style="background: #00d2ff; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">FLIGHT</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Delhi (DEL) → Mumbai (BOM)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">IndiGo • 02h 10m (Non-stop)</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 07:15 AM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹4,500</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Flight">
+            <div style="text-align: left;">
+                <span style="background: #00d2ff; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">FLIGHT</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Mumbai (BOM) → Delhi (DEL)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">Air India Express • 02h 15m</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 09:30 PM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹4,720</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Flight">
+            <div style="text-align: left;">
+                <span style="background: #00d2ff; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">FLIGHT</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Bengaluru (BLR) → Chennai (MAA)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">Akasa Air • 01h 05m</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 11:15 AM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹3,200</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Flight">
+            <div style="text-align: left;">
+                <span style="background: #00d2ff; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">FLIGHT</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Chennai (MAA) → Bengaluru (BLR)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">IndiGo • 01h 00m</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 08:20 PM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹3,150</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Flight">
+            <div style="text-align: left;">
+                <span style="background: #00d2ff; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">FLIGHT</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Kolkata (CCU) → Hyderabad (HYD)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">SpiceJet • 02h 20m</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 01:40 PM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹5,100</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Flight">
+            <div style="text-align: left;">
+                <span style="background: #00d2ff; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">FLIGHT</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Hyderabad (HYD) → Kolkata (CCU)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">Air India • 02h 10m</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 06:10 AM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹4,900</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+
+        <div class="ticket-card transit-item" data-type="Train">
+            <div style="text-align: left;">
+                <span style="background: #ffb703; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">TRAIN</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Delhi (NDLS) → Mumbai (MMCT)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">Mumbai Rajdhani Express (12952)</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 04:55 PM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹2,450</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Train">
+            <div style="text-align: left;">
+                <span style="background: #ffb703; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">TRAIN</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Mumbai (MMCT) → Delhi (NDLS)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">AK Tejas Rajdhani (12953)</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 05:10 PM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹2,590</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Train">
+            <div style="text-align: left;">
+                <span style="background: #ffb703; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">TRAIN</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Bengaluru (SBC) → Chennai (MAS)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">MGR Chennai Shatabdi (12008)</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 04:20 PM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹1,150</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Train">
+            <div style="text-align: left;">
+                <span style="background: #ffb703; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">TRAIN</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Chennai (MAS) → Bengaluru (SBC)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">SBC Vande Bharat Exp (20607)</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 05:50 AM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹1,320</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Train">
+            <div style="text-align: left;">
+                <span style="background: #ffb703; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">TRAIN</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Kolkata (HWH) → Hyderabad (SC)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">East Coast Express (18045)</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 11:25 AM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹1,850</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div class="ticket-card transit-item" data-type="Train">
+            <div style="text-align: left;">
+                <span style="background: #ffb703; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">TRAIN</span>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Hyderabad (SC) → Kolkata (HWH)</h3>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">Falaknuma Express (12704)</p>
+                <p style="color: #a1a1aa; font-size: 0.8rem; margin-top: 5px;">Departs: 03:55 PM</p>
+            </div>
+            <div style="text-align: right; min-width: 100px;">
+                <h3 style="color: #00d2ff; font-size: 1.3rem; margin-bottom: 8px;">₹1,910</h3>
+                <button onclick="location.href='booking.html'" class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem;">Book</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 25px;">
+            <a href="home.html" style="color: #00d2ff; text-decoration: none; font-size: 0.95rem; font-weight: bold; text-shadow: 0 1px 5px rgba(0,0,0,0.5);">← Modify Search Criteria</a>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Get the parameters out of the address bar URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const chosenTransport = urlParams.get('transport'); // Will hold either "Flight" or "Train"
+            
+            const heading = document.getElementById('ticket-heading');
+            const cards = document.querySelectorAll('.transit-item');
+
+            if (chosenTransport) {
+                // 2. Change the header text dynamically based on selection
+                heading.innerText = `Available ${chosenTransport}s`;
+                
+                // 3. Loop through every card and hide it if it doesn't match the selection
+                cards.forEach(card => {
+                    const cardType = card.getAttribute('data-type');
+                    if (cardType !== chosenTransport) {
+                        card.classList.add('hidden-ticket');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
